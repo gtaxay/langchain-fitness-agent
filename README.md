@@ -39,11 +39,31 @@ Add your Anthropic API key to a `.env` file in the project root:
 ANTHROPIC_API_KEY=sk-ant-...
 ```
 
+Optionally, to send traces to LangSmith:
+
+```
+LANGSMITH_TRACING=true
+LANGSMITH_API_KEY=lsv2_...
+LANGSMITH_PROJECT=langchain-fitness-agent
+```
+
+No code changes are needed for this — LangChain reads these from the environment, so `load_dotenv()` is enough to turn tracing on.
+
 Then open `main.ipynb` and run the cells top to bottom. The last cell is the entry point:
 
 ```python
 use_agent("Write me an upper lower split workout. Write the workout to a file called upper_lower_workout.txt.")
 ```
+
+## Debugging with LangSmith
+
+The agent would sometimes spin and hit its step limit instead of answering, and the notebook gave me nothing to go on — the failure was in the middle of the run, which is the part you can't see.
+
+The traces made it obvious. `split_tool` was being called over and over with query strings that were reasonable but didn't match my dictionary keys. Since the lookup is `splits.get(query)`, near-misses returned `"Query not found."`, which the model read as "try again" — so it rephrased and missed again until it ran out of steps.
+
+The cause was my docstring: it described what the tool did without saying which values it would accept. Naming the valid splits explicitly fixed it. Two takeaways — a tool's docstring is a prompt, and a soft failure string invites a retry loop, which is what the `recursion_limit` is there to catch.
+
+Tracing is env-driven, so there's no instrumentation code in the notebook — set the `LANGSMITH_*` variables above and runs show up automatically.
 
 ## Project layout
 
