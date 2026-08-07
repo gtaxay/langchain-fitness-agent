@@ -1,6 +1,6 @@
 # LangChain Fitness Agent
 
-A tool-calling agent built with LangChain and Claude that answers training and nutrition questions, then writes the results to disk. It started as a way to learn the LangChain agent APIs properly — tools, memory, and context management — using a domain I actually care about.
+A tool-calling agent built with LangChain and Claude that answers training and nutrition questions, then writes the results to disk. It started as a way to learn the LangChain agent APIs properly: tools, memory, and context management. 
 
 ## What it does
 
@@ -56,7 +56,7 @@ pyproject.toml             dependencies, managed by uv
 
 ## Notes
 
-This is a learning project, so a few things are deliberately simple: the workout and diet data live in plain dictionaries rather than a database, and lookups require an exact key match. Memory is in-RAM and disappears when the kernel restarts — swapping `InMemorySaver` for a persistent LangGraph checkpointer would be the natural next step.
+This is a learning project, so a few things are deliberately simple: the workout and diet data live in plain dictionaries rather than a database, and lookups require an exact key match. Memory is in-RAM and disappears when the kernel restarts. Swapping `InMemorySaver` for a persistent LangGraph checkpointer would be the natural next step.
 
 ## Ideas for later
 
